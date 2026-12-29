@@ -1,0 +1,783 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-arch: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-chalk: "Caveat", cursive;
+  --font-wide: "Unbounded", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Qwitcher Grypen", "Ms Madi", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Tactile Speckled Cotton & Oatmeal Paper (Quotient AI Palette — Light) */
+  --bg-primary: #FBF4EA;
+  --bg-secondary: #EFE3D4;
+  --bg-sand: #E6D6C3;
+  --surface-card: rgba(255, 252, 247, 0.94);
+  --surface-card-strong: #FFFCF7;
+  --surface-subtle: rgba(49, 35, 29, 0.05);
+  --text-primary: #2D201A;
+  --text-secondary: rgba(45, 32, 26, 0.72);
+  --stroke: rgba(45, 32, 26, 0.14);
+  --stroke-secondary: rgba(45, 32, 26, 0.24);
+
+  /* Vivid Printmaker Gouache & Colored-Pencil Accents */
+  --accent-cobalt: #3550DA;
+  --accent-orange: #EC6A37;
+  --accent-pink: #F28DC0;
+  --accent-yellow: #F7CA18;
+  --accent-green: #0E7B34;
+  --accent-cream: #FBF4EA;
+  --accent-sand: #E6D6C3;
+  --accent-iris: #3550DA;
+  --accent-teal: #0E7B34;
+  --accent-coral: #EC6A37;
+  --accent-rose: #D9659D;
+  --accent-amber: #C98200;
+  --accent-warm: #8E544F;
+  --accent-sage: #0E7B34;
+
+  /* Sketch SVG dynamic ink & fill tokens */
+  --sketch-ink: #2D201A;
+  --sketch-paper: #FFFCF5;
+  --sketch-sand: #E6D6C3;
+
+  --card-shadow: 0 0 0 1px rgba(45, 32, 26, 0.12), 0 10px 26px rgba(45, 32, 26, 0.045);
+  --dot-color: rgba(45, 32, 26, 0.12);
+  --spotlight: rgba(236, 106, 55, 0.06);
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Warm Archival Paper Bands (Light) */
+  --band-cream: #FBF4EA;
+  --band-blush: #F8EFE4;
+  --band-butter: #E8D8C6;
+  --band-mint: #EFF3EA;
+  --band-sky: #F4EFE6;
+  --band-ink: #2D201A;
+  --band-rule: rgba(45, 32, 26, 0.16);
+
+  /* Sketchy highlight washes */
+  --disc-fill-sales: rgba(236, 106, 55, 0.22);
+  --disc-fill-inbox: rgba(53, 80, 218, 0.16);
+  --disc-fill-mobile: rgba(247, 202, 24, 0.30);
+  --disc-fill-research: rgba(242, 141, 192, 0.25);
+
+  /* Warm Crème & Apricot Paper Curtain Stage (Light) */
+  --curtain-stage-bg: #FAF2E6;
+  --curtain-solid: #EFE0CB;
+  --curtain-plume-1: rgba(239, 224, 203, 0.94);
+  --curtain-plume-2: rgba(236, 152, 98, 0.34);
+  --curtain-plume-0: rgba(250, 242, 230, 0);
+  --curtain-tail-top: rgba(212, 130, 74, 0.16);
+  --curtain-headline-grad: linear-gradient(180deg, #2D201A 0%, #B84C24 100%);
+}
+
+.dark {
+  /* Printmaker Charcoal & Parchment Cream Ink (Dark) */
+  --bg-primary: #130F0C;
+  --bg-secondary: #1B1512;
+  --bg-sand: #1E1713;
+  --surface-card: rgba(29, 23, 19, 0.90);
+  --surface-card-strong: #221B17;
+  --surface-subtle: rgba(250, 245, 238, 0.06);
+  --text-primary: #FAF4EB;
+  --text-secondary: rgba(250, 244, 235, 0.72);
+  --stroke: rgba(250, 244, 235, 0.13);
+  --stroke-secondary: rgba(250, 244, 235, 0.22);
+
+  /* Luminous Sketch Accents on Charcoal Paper (Dark) */
+  --accent-cobalt: #5B76F7;
+  --accent-orange: #ED7B4D;
+  --accent-pink: #EE8DC0;
+  --accent-yellow: #F7D147;
+  --accent-green: #38A860;
+  --accent-cream: #2B221D;
+  --accent-sand: #3A2F28;
+  --accent-iris: #5B76F7;
+  --accent-teal: #38A860;
+  --accent-coral: #ED7B4D;
+  --accent-rose: #EE8DC0;
+  --accent-amber: #F7D147;
+  --accent-warm: #E7A99A;
+  --accent-sage: #38A860;
+
+  /* Sketch SVG dynamic ink & paper fill */
+  --sketch-ink: #F5EDE4;
+  --sketch-paper: #261E19;
+  --sketch-sand: #3A2F29;
+
+  --card-shadow: 0 0 0 1px rgba(250, 244, 235, 0.12), inset 0 1px 0 rgba(255, 245, 235, 0.06), 0 16px 36px rgba(0, 0, 0, 0.48);
+  --dot-color: rgba(250, 244, 235, 0.10);
+  --spotlight: rgba(237, 123, 77, 0.09);
+
+  /* Nocturnal Printroom Folio Anchors (Dark) */
+  --band-cream: #15100D;
+  --band-blush: #19130F;
+  --band-butter: #1C1612;
+  --band-mint: #111712;
+  --band-sky: #13141B;
+  --band-ink: #FAF4EB;
+  --band-rule: rgba(250, 244, 235, 0.14);
+
+  /* Sketchy highlight washes (Dark) */
+  --disc-fill-sales: rgba(237, 123, 77, 0.24);
+  --disc-fill-inbox: rgba(91, 118, 247, 0.24);
+  --disc-fill-mobile: rgba(247, 209, 71, 0.22);
+  --disc-fill-research: rgba(238, 141, 192, 0.24);
+
+  /* Cosmic Deep Space Nebula Curtain Stage (Dark) */
+  --curtain-stage-bg: #080A14;
+  --curtain-solid: #111632;
+  --curtain-plume-1: rgba(17, 22, 50, 0.96);
+  --curtain-plume-2: rgba(91, 118, 247, 0.40);
+  --curtain-plume-0: rgba(8, 10, 20, 0);
+  --curtain-tail-top: rgba(124, 146, 255, 0.22);
+  --curtain-headline-grad: linear-gradient(180deg, #F4F6FF 0%, #9CB0FF 100%);
+}
+
+/* ============================================================================
+   Zero-Cost Static Speckled Cotton-Paper Stipple Grain Overlay
+   Promoted to its own static GPU plane (zero mix-blend-mode compositor readback).
+   ============================================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(45, 32, 26, 0.042) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(164, 122, 88, 0.032) 0.7px, transparent 0.7px);
+  background-size: 28px 28px, 19px 19px;
+  background-position: 0 0, 9px 11px;
+  transform: translateZ(0);
+}
+
+.dark body::before {
+  background-image:
+    radial-gradient(rgba(250, 244, 235, 0.034) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(214, 168, 126, 0.024) 0.7px, transparent 0.7px);
+}
+
+/* ============================================================================
+   Seamless Archival Paper Section Transitions
+   Soft warm paper tones flowing uninterrupted across all editorial chapters.
+   ============================================================================ */
+.band-hero {
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 6%, rgba(254, 201, 29, 0.11) 0%, transparent 70%),
+    radial-gradient(circle at 14% 72%, rgba(242, 113, 65, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 86% 70%, rgba(68, 91, 209, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #FCF9F4 0%, #FAF5ED 62%, #FBF4EA 100%);
+}
+.dark .band-hero {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 6%, rgba(254, 201, 29, 0.07) 0%, transparent 70%),
+    radial-gradient(circle at 14% 72%, rgba(242, 113, 65, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 86% 70%, rgba(124, 146, 255, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #120E0C 0%, #15100D 62%, #130F0C 100%);
+}
+
+.band-portal {
+  background:
+    radial-gradient(ellipse 66% 56% at 50% 42%, rgba(238, 128, 183, 0.08) 0%, transparent 72%),
+    radial-gradient(circle at 16% 72%, rgba(254, 201, 29, 0.08) 0%, transparent 52%),
+    radial-gradient(circle at 84% 24%, rgba(68, 91, 209, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #F8F2E8 0%, #FCF8F2 55%, #F6F1EA 100%);
+}
+.dark .band-portal {
+  background:
+    radial-gradient(ellipse 68% 56% at 50% 42%, rgba(238, 128, 183, 0.08) 0%, transparent 70%),
+    radial-gradient(circle at 16% 72%, rgba(242, 113, 65, 0.09) 0%, transparent 50%),
+    radial-gradient(circle at 84% 24%, rgba(124, 146, 255, 0.10) 0%, transparent 50%),
+    linear-gradient(180deg, #16110E 0%, #130F0D 55%, #16120F 100%);
+}
+
+.band-marquee {
+  background: linear-gradient(180deg, #F6F1EA 0%, #FAF5EC 100%);
+}
+.dark .band-marquee {
+  background: linear-gradient(180deg, #16120F 0%, #14100E 100%);
+}
+
+.band-integrations {
+  background:
+    radial-gradient(ellipse 56% 48% at 82% 24%, rgba(254, 201, 29, 0.11) 0%, transparent 66%),
+    radial-gradient(circle at 14% 72%, rgba(68, 91, 209, 0.08) 0%, transparent 56%),
+    linear-gradient(180deg, #FAF5EC 0%, #FCF8F2 52%, #FAF4EC 100%);
+}
+.dark .band-integrations {
+  background:
+    radial-gradient(ellipse 58% 48% at 82% 24%, rgba(254, 201, 29, 0.08) 0%, transparent 64%),
+    radial-gradient(circle at 14% 72%, rgba(124, 146, 255, 0.11) 0%, transparent 56%),
+    linear-gradient(180deg, #14100E 0%, #17120F 52%, #15110E 100%);
+}
+
+.band-integrations-alt {
+  background:
+    radial-gradient(ellipse 54% 46% at 22% 30%, rgba(242, 113, 65, 0.08) 0%, transparent 64%),
+    radial-gradient(circle at 84% 76%, rgba(68, 91, 209, 0.07) 0%, transparent 56%),
+    linear-gradient(180deg, #FAF4EC 0%, #FCF9F4 50%, #F8F3EC 100%);
+}
+.dark .band-integrations-alt {
+  background:
+    radial-gradient(ellipse 56% 48% at 22% 30%, rgba(242, 113, 65, 0.10) 0%, transparent 62%),
+    radial-gradient(circle at 84% 76%, rgba(124, 146, 255, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #15110E 0%, #120E0C 50%, #16120F 100%);
+}
+
+.band-features {
+  background:
+    radial-gradient(ellipse 64% 46% at 14% 16%, rgba(242, 113, 65, 0.08) 0%, transparent 64%),
+    radial-gradient(circle at 88% 36%, rgba(238, 128, 183, 0.09) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 42% at 50% 96%, rgba(254, 201, 29, 0.09) 0%, transparent 68%),
+    linear-gradient(180deg, #F8F3EC 0%, #FCF9F3 52%, #F3F5EE 100%);
+}
+.dark .band-features {
+  background:
+    radial-gradient(ellipse 64% 46% at 14% 16%, rgba(242, 113, 65, 0.09) 0%, transparent 64%),
+    radial-gradient(circle at 88% 36%, rgba(238, 128, 183, 0.08) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 42% at 50% 98%, rgba(88, 185, 120, 0.08) 0%, transparent 68%),
+    linear-gradient(180deg, #16120F 0%, #14100D 52%, #111511 100%);
+}
+
+.band-mint {
+  background:
+    radial-gradient(ellipse 62% 52% at 86% 22%, rgba(16, 118, 45, 0.09) 0%, transparent 66%),
+    radial-gradient(circle at 12% 76%, rgba(254, 201, 29, 0.08) 0%, transparent 56%),
+    linear-gradient(180deg, #F3F5EE 0%, #EEF4EC 55%, #F2F4F8 100%);
+}
+.dark .band-mint {
+  background:
+    radial-gradient(ellipse 64% 52% at 86% 22%, rgba(88, 185, 120, 0.11) 0%, transparent 64%),
+    radial-gradient(circle at 12% 78%, rgba(254, 201, 29, 0.06) 0%, transparent 56%),
+    linear-gradient(180deg, #111511 0%, #101611 55%, #121319 100%);
+}
+
+.band-security {
+  background:
+    radial-gradient(ellipse 60% 50% at 18% 24%, rgba(68, 91, 209, 0.09) 0%, transparent 66%),
+    radial-gradient(circle at 84% 72%, rgba(242, 113, 65, 0.07) 0%, transparent 58%),
+    linear-gradient(180deg, #F2F4F8 0%, #F5F3F7 54%, #FAF6EE 100%);
+}
+.dark .band-security {
+  background:
+    radial-gradient(ellipse 62% 50% at 18% 24%, rgba(124, 146, 255, 0.11) 0%, transparent 64%),
+    radial-gradient(circle at 84% 72%, rgba(242, 113, 65, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #121319 0%, #141217 54%, #17130E 100%);
+}
+
+.band-architecture {
+  background:
+    radial-gradient(ellipse 58% 48% at 76% 28%, rgba(254, 201, 29, 0.10) 0%, transparent 64%),
+    radial-gradient(circle at 16% 74%, rgba(238, 128, 183, 0.09) 0%, transparent 54%),
+    linear-gradient(180deg, #FAF6EE 0%, #FCF8F1 55%, #FAF2EC 100%);
+}
+.dark .band-architecture {
+  background:
+    radial-gradient(ellipse 60% 50% at 76% 28%, rgba(254, 201, 29, 0.08) 0%, transparent 62%),
+    radial-gradient(circle at 16% 74%, rgba(238, 128, 183, 0.09) 0%, transparent 54%),
+    linear-gradient(180deg, #17130E 0%, #15110E 55%, #191210 100%);
+}
+
+.band-butter {
+  background:
+    radial-gradient(ellipse 60% 50% at 16% 26%, rgba(254, 201, 29, 0.13) 0%, transparent 66%),
+    radial-gradient(circle at 86% 74%, rgba(242, 113, 65, 0.08) 0%, transparent 56%),
+    linear-gradient(180deg, #FAF5E7 0%, #FAF3E2 55%, #FAF0EB 100%);
+}
+.dark .band-butter {
+  background:
+    radial-gradient(ellipse 62% 50% at 16% 26%, rgba(254, 201, 29, 0.09) 0%, transparent 64%),
+    radial-gradient(circle at 86% 76%, rgba(242, 113, 65, 0.08) 0%, transparent 56%),
+    linear-gradient(180deg, #18140D 0%, #1A140D 55%, #191210 100%);
+}
+
+.band-blush {
+  background:
+    radial-gradient(ellipse 66% 52% at 84% 24%, rgba(238, 128, 183, 0.11) 0%, transparent 66%),
+    radial-gradient(circle at 14% 70%, rgba(242, 113, 65, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #FAF0EB 0%, #FAF1EE 55%, #FCF8F4 100%);
+}
+.dark .band-blush {
+  background:
+    radial-gradient(ellipse 68% 52% at 84% 24%, rgba(238, 128, 183, 0.11) 0%, transparent 64%),
+    radial-gradient(circle at 14% 70%, rgba(242, 113, 65, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #191210 0%, #1A1311 55%, #14100E 100%);
+}
+
+.band-compare {
+  background: linear-gradient(180deg, #FCF8F4 0%, #FCF9F4 52%, #F8F3EC 100%);
+}
+.dark .band-compare {
+  background: linear-gradient(180deg, #14100E 0%, #120E0C 52%, #15110E 100%);
+}
+
+.band-stories {
+  background:
+    radial-gradient(ellipse 62% 52% at 50% 18%, rgba(254, 201, 29, 0.09) 0%, transparent 68%),
+    radial-gradient(circle at 88% 82%, rgba(68, 91, 209, 0.07) 0%, transparent 56%),
+    linear-gradient(180deg, #F8F3EC 0%, #FAF5ED 54%, #F2F5F0 100%);
+}
+.dark .band-stories {
+  background:
+    radial-gradient(ellipse 64% 52% at 50% 18%, rgba(254, 201, 29, 0.07) 0%, transparent 66%),
+    radial-gradient(circle at 88% 82%, rgba(124, 146, 255, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #15110E 0%, #14100D 54%, #101511 100%);
+}
+
+.band-privacy {
+  background:
+    radial-gradient(ellipse 60% 48% at 16% 32%, rgba(16, 118, 45, 0.08) 0%, transparent 64%),
+    radial-gradient(circle at 84% 68%, rgba(68, 91, 209, 0.08) 0%, transparent 58%),
+    linear-gradient(180deg, #F2F5F0 0%, #F5F5F1 55%, #F8F4EC 100%);
+}
+.dark .band-privacy {
+  background:
+    radial-gradient(ellipse 62% 48% at 16% 32%, rgba(88, 185, 120, 0.09) 0%, transparent 62%),
+    radial-gradient(circle at 84% 68%, rgba(124, 146, 255, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #101511 0%, #121512 55%, #16120E 100%);
+}
+
+.band-faq {
+  background:
+    radial-gradient(ellipse 62% 52% at 80% 24%, rgba(242, 113, 65, 0.08) 0%, transparent 66%),
+    radial-gradient(circle at 18% 80%, rgba(254, 201, 29, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, #F8F4EC 0%, #FAF6EE 60%, #F6F7F1 100%);
+}
+.dark .band-faq {
+  background:
+    radial-gradient(ellipse 64% 52% at 80% 24%, rgba(242, 113, 65, 0.09) 0%, transparent 64%),
+    radial-gradient(circle at 18% 82%, rgba(254, 201, 29, 0.07) 0%, transparent 56%),
+    linear-gradient(180deg, #16120E 0%, #14110E 60%, #101511 100%);
+}
+
+.band-footer {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 100%, rgba(242, 113, 65, 0.08) 0%, transparent 70%),
+    radial-gradient(circle at 14% 72%, rgba(68, 91, 209, 0.07) 0%, transparent 54%),
+    linear-gradient(180deg, #F6F7F1 0%, #FCF9F4 42%, #F5EDE2 100%);
+}
+.dark .band-footer {
+  background:
+    radial-gradient(ellipse 70% 58% at 50% 100%, rgba(242, 113, 65, 0.09) 0%, transparent 68%),
+    radial-gradient(circle at 14% 74%, rgba(124, 146, 255, 0.08) 0%, transparent 54%),
+    linear-gradient(180deg, #101511 0%, #120E0C 44%, #16110E 100%);
+}
+
+/* Tactile cream-paper card surface */
+.surface-glass {
+  background: var(--surface-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overscroll-behavior-y: none;
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  .font-arch {
+    font-family: var(--font-arch);
+    letter-spacing: 0.015em;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+@media (pointer: fine) and (hover: hover) {
+  html.koda-cursor-active,
+  html.koda-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Warm archival dot matrix */
+.ambient-dots {
+  background-image: radial-gradient(circle, var(--dot-color) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+.ambient-dots-fine {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Hand-inked sketchbook paper card utilities */
+.sketch-paper-card {
+  background: var(--surface-card-strong);
+  border: 1px solid rgba(45, 32, 26, 0.10);
+  box-shadow:
+    0 2px 0 rgba(45, 32, 26, 0.035),
+    0 14px 32px rgba(45, 32, 26, 0.055);
+}
+.dark .sketch-paper-card {
+  border: 1px solid rgba(250, 244, 235, 0.10);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(250, 244, 235, 0.05),
+    0 14px 32px rgba(0, 0, 0, 0.48);
+}
+
+/* Quotient Printmaker Gouache Bases — Unified seamless paper base matching adjacent bands */
+.gouache-orange-slab {
+  background: #FBF4EA;
+}
+.dark .gouache-orange-slab {
+  background: #130F0C;
+}
+
+.gouache-cobalt-slab {
+  background: #FBF4EA;
+}
+.dark .gouache-cobalt-slab {
+  background: #130F0C;
+}
+
+.gouache-contact-slab {
+  background: #FBF4EA;
+}
+.dark .gouache-contact-slab {
+  background: #130F0C;
+}
+
+/* Organic Curved 2D Elliptical Watercolor Envelope (strict <=48% vertical semi-radius so 0% opacity hits before y=0 and y=100%) */
+.gouache-vertical-feather {
+  mask-image: radial-gradient(
+    ellipse 78% 48% at 50% 50%,
+    black 32%,
+    rgba(0, 0, 0, 0.84) 50%,
+    rgba(0, 0, 0, 0.48) 68%,
+    rgba(0, 0, 0, 0.16) 84%,
+    rgba(0, 0, 0, 0.03) 93%,
+    transparent 99%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 48% at 50% 50%,
+    black 32%,
+    rgba(0, 0, 0, 0.84) 50%,
+    rgba(0, 0, 0, 0.48) 68%,
+    rgba(0, 0, 0, 0.16) 84%,
+    rgba(0, 0, 0, 0.03) 93%,
+    transparent 99%
+  );
+}
+
+.gouache-orange-aura {
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 46%, rgba(236, 106, 55, 0.92) 0%, rgba(244, 146, 98, 0.56) 48%, transparent 82%),
+    radial-gradient(ellipse 46% 38% at 84% 52%, rgba(242, 141, 192, 0.72) 0%, rgba(236, 106, 55, 0.58) 48%, transparent 82%),
+    radial-gradient(ellipse 36% 30% at 12% 66%, rgba(84, 108, 224, 0.24) 0%, transparent 78%),
+    radial-gradient(ellipse 36% 30% at 88% 34%, rgba(92, 114, 232, 0.22) 0%, transparent 78%),
+    radial-gradient(ellipse 68% 45% at 50% 50%, rgba(236, 106, 55, 0.96) 0%, rgba(244, 138, 82, 0.76) 54%, rgba(250, 196, 152, 0.28) 78%, transparent 96%),
+    radial-gradient(ellipse 44% 32% at 48% 40%, rgba(254, 201, 29, 0.24) 0%, transparent 78%);
+}
+.dark .gouache-orange-aura {
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 46%, rgba(188, 70, 28, 0.88) 0%, rgba(138, 48, 18, 0.50) 48%, transparent 82%),
+    radial-gradient(ellipse 46% 38% at 84% 52%, rgba(182, 64, 108, 0.52) 0%, rgba(164, 58, 22, 0.54) 48%, transparent 82%),
+    radial-gradient(ellipse 36% 30% at 12% 66%, rgba(72, 98, 230, 0.22) 0%, transparent 78%),
+    radial-gradient(ellipse 36% 30% at 88% 34%, rgba(82, 106, 238, 0.20) 0%, transparent 78%),
+    radial-gradient(ellipse 68% 45% at 50% 50%, rgba(176, 66, 26, 0.96) 0%, rgba(134, 48, 18, 0.78) 54%, rgba(72, 24, 12, 0.28) 78%, transparent 96%),
+    radial-gradient(ellipse 44% 32% at 48% 40%, rgba(247, 172, 72, 0.16) 0%, transparent 78%);
+}
+
+.gouache-cobalt-aura {
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 46%, rgba(68, 96, 236, 0.92) 0%, rgba(124, 146, 250, 0.50) 50%, transparent 82%),
+    radial-gradient(ellipse 46% 38% at 84% 54%, rgba(92, 110, 240, 0.90) 0%, rgba(154, 144, 248, 0.48) 50%, transparent 82%),
+    radial-gradient(ellipse 36% 30% at 14% 68%, rgba(238, 128, 183, 0.22) 0%, transparent 78%),
+    radial-gradient(ellipse 36% 30% at 86% 32%, rgba(96, 134, 255, 0.36) 0%, transparent 78%),
+    radial-gradient(ellipse 70% 45% at 50% 50%, rgba(53, 80, 218, 0.97) 0%, rgba(68, 94, 228, 0.86) 56%, rgba(132, 152, 246, 0.30) 80%, transparent 96%),
+    radial-gradient(ellipse 48% 34% at 50% 46%, rgba(128, 152, 255, 0.26) 0%, transparent 78%);
+}
+.dark .gouache-cobalt-aura {
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 46%, rgba(42, 64, 184, 0.92) 0%, rgba(54, 76, 196, 0.48) 50%, transparent 82%),
+    radial-gradient(ellipse 46% 38% at 84% 54%, rgba(74, 66, 190, 0.86) 0%, rgba(48, 68, 178, 0.46) 50%, transparent 82%),
+    radial-gradient(ellipse 36% 30% at 14% 68%, rgba(156, 86, 196, 0.20) 0%, transparent 78%),
+    radial-gradient(ellipse 36% 30% at 86% 32%, rgba(74, 104, 232, 0.30) 0%, transparent 78%),
+    radial-gradient(ellipse 70% 45% at 50% 50%, rgba(38, 59, 168, 0.97) 0%, rgba(32, 48, 140, 0.86) 56%, rgba(24, 34, 92, 0.28) 80%, transparent 96%),
+    radial-gradient(ellipse 48% 34% at 50% 46%, rgba(91, 118, 247, 0.26) 0%, transparent 78%);
+}
+
+/* Seamless Oatmeal Sand Wash — Melts cleanly out of and back into Cream/Charcoal at edges */
+.band-quotient-sand {
+  background: linear-gradient(
+    180deg,
+    #FBF4EA 0%,
+    #F2E7D8 12%,
+    #EAE0D0 50%,
+    #F2E7D8 88%,
+    #FBF4EA 100%
+  );
+}
+.dark .band-quotient-sand {
+  background: linear-gradient(
+    180deg,
+    #130F0C 0%,
+    #18130F 12%,
+    #1D1612 50%,
+    #18130F 88%,
+    #130F0C 100%
+  );
+}
+
+.band-quotient-cream {
+  background: #FBF4EA;
+}
+.dark .band-quotient-cream {
+  background: #130F0C;
+}
+
+.sb-shadow {
+  box-shadow: var(--card-shadow);
+}
+
+.sb-btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.16), 0 2px 0 rgba(49, 35, 29, 0.18);
+  transition: transform 150ms var(--ease-unslop), opacity 150ms var(--ease-unslop), background-color 150ms var(--ease-unslop);
+}
+
+.sb-btn-primary:active {
+  transform: scale(0.975);
+}
+
+.sb-hero-frame-shadow {
+  box-shadow:
+    0 0 0 1px rgba(49, 35, 29, 0.10),
+    0 20px 44px rgba(49, 35, 29, 0.08),
+    0 48px 96px rgba(49, 35, 29, 0.10);
+}
+
+.dark .sb-hero-frame-shadow {
+  box-shadow:
+    0 0 0 1px rgba(250, 245, 238, 0.12),
+    inset 0 1px 0 rgba(255, 245, 235, 0.08),
+    0 26px 56px rgba(0, 0, 0, 0.56),
+    0 64px 128px rgba(0, 0, 0, 0.62);
+}
+
+/* Zero-rerender 120fps cursor spotlight sheen */
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-unslop);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight),
+    transparent 68%
+  );
+  z-index: 1;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* GPU-accelerated 120fps marquees */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right-slow {
+  animation: marquee-right 30s linear infinite;
+}
+
+.marquee-paused,
+.marquee-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes hairline-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-hairline-spin {
+  animation: hairline-spin 14s linear infinite;
+}
+
+@keyframes caret-blink {
+  0%, 48% { opacity: 0.9; }
+  52%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 0.88s linear infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Left-to-right color sweep ribbon on category tags */
+.editorial-sweep-tag {
+  position: relative;
+  isolation: isolate;
+}
+
+.editorial-sweep-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tag-fill, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-sweep-tag:hover::before,
+.editorial-sweep-tag.is-active::before,
+.editorial-sweep-tag:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Full-width hairline row inversion + smooth title glide */
+.editorial-index-row {
+  transition: background-color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-index-row .editorial-index-title {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-index-row:hover .editorial-index-title,
+.editorial-index-row:focus-visible .editorial-index-title {
+  transform: translateX(18px);
+}
+
+/* Crisp rotating + badge */
+.editorial-plus-icon {
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .editorial-plus-icon,
+.editorial-plus-open .editorial-plus-icon {
+  transform: rotate(45deg);
+}
+
+/* Skip off-screen style, layout, and paint for lower landing sections until near viewport */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.band-compare {
+  background: linear-gradient(180deg, #FBF4EA 0%, #F6EDE0 52%, #FBF4EA 100%);
+}
+.dark .band-compare {
+  background: linear-gradient(180deg, #130F0C 0%, #18130F 52%, #130F0C 100%);
+}
+
+/* ============================================================================
+   Vizzard Homepage Showcase — Zero-Lag Pure Radial Watercolor Aura
+   Single GPU gradient pass inside .gouache-vertical-feather (zero filter:blur stutter).
+   ============================================================================ */
+.vizzard-home-watercolor {
+  background:
+    radial-gradient(ellipse 46% 38% at 15% 42%, rgba(236, 106, 55, 0.86) 0%, rgba(255, 92, 54, 0.44) 44%, transparent 80%),
+    radial-gradient(ellipse 46% 38% at 85% 42%, rgba(242, 141, 192, 0.82) 0%, rgba(236, 106, 55, 0.48) 44%, transparent 80%),
+    radial-gradient(ellipse 38% 32% at 10% 28%, rgba(53, 80, 218, 0.56) 0%, rgba(116, 140, 255, 0.24) 48%, transparent 80%),
+    radial-gradient(ellipse 38% 32% at 90% 30%, rgba(53, 80, 218, 0.62) 0%, rgba(124, 146, 255, 0.28) 48%, transparent 80%),
+    radial-gradient(ellipse 56% 40% at 50% 42%, rgba(254, 201, 29, 0.26) 0%, rgba(236, 106, 55, 0.22) 48%, transparent 82%),
+    radial-gradient(ellipse 68% 45% at 50% 46%, rgba(244, 148, 106, 0.48) 0%, rgba(242, 141, 192, 0.28) 54%, transparent 86%);
+}
+
+.dark .vizzard-home-watercolor {
+  background:
+    radial-gradient(ellipse 46% 38% at 15% 42%, rgba(204, 78, 34, 0.72) 0%, rgba(164, 58, 22, 0.38) 46%, transparent 80%),
+    radial-gradient(ellipse 46% 38% at 85% 42%, rgba(196, 86, 142, 0.56) 0%, rgba(168, 62, 26, 0.34) 46%, transparent 80%),
+    radial-gradient(ellipse 38% 32% at 10% 28%, rgba(64, 92, 232, 0.52) 0%, rgba(92, 118, 248, 0.22) 48%, transparent 80%),
+    radial-gradient(ellipse 38% 32% at 90% 30%, rgba(68, 94, 235, 0.54) 0%, rgba(108, 128, 250, 0.24) 48%, transparent 80%),
+    radial-gradient(ellipse 56% 40% at 50% 42%, rgba(247, 172, 72, 0.14) 0%, rgba(182, 68, 28, 0.18) 48%, transparent 82%),
+    radial-gradient(ellipse 68% 45% at 50% 46%, rgba(164, 62, 24, 0.42) 0%, rgba(72, 54, 148, 0.22) 56%, transparent 86%);
+}
+
+

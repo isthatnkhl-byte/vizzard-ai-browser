@@ -1,0 +1,6 @@
+{
+  "name": "Vizzard — Koda 3D Interactive Showcase",
+  "description": "An interactive showcase for the Vizzard AI Desktop Browser narrated by its rigged 3D Koda companion model.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
