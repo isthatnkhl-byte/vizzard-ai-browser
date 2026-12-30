@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { MotionConfig } from 'motion/react';
 import { CompanionPlaza } from './components/CompanionPlaza';
 import { DownloadModal, type DownloadPlatform } from './components/DownloadModal';
@@ -178,6 +179,7 @@ export default function App() {
               onClose={() => setDownloadModalOpen(false)}
             />
           )}
+          <Analytics />
         </div>
       </MotionConfig>
     </SmoothScrollProvider>
