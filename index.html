@@ -43,20 +43,23 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Canonical URL (updated dynamically to active origin in runtime script below) -->
-    <link id="canonical-url" rel="canonical" href="https://ais-pre-c37ssxvuzg3uyig5ooe5wu-86568992392.asia-east1.run.app/" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://vizzardbrowser.vercel.app/" />
 
     <!-- OpenGraph Social Share Card -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Vizzard Browser" />
     <meta property="og:locale" content="en_US" />
-    <meta id="og-url" property="og:url" content="https://ais-pre-c37ssxvuzg3uyig5ooe5wu-86568992392.asia-east1.run.app/" />
+    <meta property="og:url" content="https://vizzardbrowser.vercel.app/" />
     <meta property="og:title" content="Vizzard Browser — Free Open-Source AI Browser" />
     <meta
       property="og:description"
       content="Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN. Download free."
     />
-    <meta id="og-image" property="og:image" content="/assets/aistudio/image_f33e85e0.png" />
+    <meta
+      property="og:image"
+      content="https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1918" />
     <meta property="og:image:height" content="1013" />
@@ -64,16 +67,20 @@
       property="og:image:alt"
       content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser"
     />
-    <meta id="og-logo" property="og:logo" content="/logo.png" />
+    <meta property="og:logo" content="https://vizzardbrowser.vercel.app/logo.png" />
 
     <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://vizzardbrowser.vercel.app/" />
     <meta name="twitter:title" content="Vizzard Browser — Free Open-Source AI Browser" />
     <meta
       name="twitter:description"
       content="Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN. Download free."
     />
-    <meta id="twitter-image" name="twitter:image" content="/assets/aistudio/image_f33e85e0.png" />
+    <meta
+      name="twitter:image"
+      content="https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png"
+    />
     <meta
       name="twitter:image:alt"
       content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser"
@@ -88,6 +95,7 @@
             "@type": "WebSite",
             "name": "Vizzard Browser",
             "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
+            "url": "https://vizzardbrowser.vercel.app/",
             "description": "Official showcase and download site for Vizzard Browser — the free, open-source Chromium AI browser with multi-model chat, tab automation, offline document studio, tracker shield, and per-workspace VPN.",
             "inLanguage": "en"
           },
@@ -95,6 +103,7 @@
             "@type": "SoftwareApplication",
             "name": "Vizzard Browser",
             "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
+            "url": "https://vizzardbrowser.vercel.app/",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
             "softwareVersion": "1.5.6",
@@ -102,9 +111,9 @@
             "downloadUrl": "https://github.com/isthatnkhl-byte/vizzard-browser/releases/download/v1.5.6/VizzardSetup.exe",
             "codeRepository": "https://github.com/isthatnkhl-byte/browzzer",
             "isAccessibleForFree": true,
-            "logo": "/logo.png",
-            "image": "/assets/aistudio/image_f33e85e0.png",
-            "screenshot": "/assets/aistudio/image_f33e85e0.png",
+            "logo": "https://vizzardbrowser.vercel.app/logo.png",
+            "image": "https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png",
+            "screenshot": "https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png",
             "keywords": "Vizzard Browser, Vizzard AI, Vizzard, Vizzard AI Browser, AI browser, browser, open-source browser, Chromium",
             "featureList": [
               "Multi-model AI chat (Gemini, Claude, OpenAI, DeepSeek, Kimi, Ollama)",
@@ -124,16 +133,23 @@
               "@type": "Person",
               "name": "Nikhil Goswami",
               "url": "https://github.com/isthatnkhl-byte",
-              "email": "mailto:nikhilggoswami5380@gmail.com"
+              "email": "mailto:nikhilggoswami5380@gmail.com",
+              "sameAs": [
+                "https://github.com/isthatnkhl-byte",
+                "https://www.linkedin.com/in/nikhil-goswami-798011445/"
+              ]
             }
           },
           {
             "@type": "Organization",
             "name": "Vizzard Browser",
             "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
-            "logo": "/logo.png",
+            "url": "https://vizzardbrowser.vercel.app/",
+            "logo": "https://vizzardbrowser.vercel.app/logo.png",
             "sameAs": [
+              "https://vizzardbrowser.vercel.app/",
               "https://github.com/isthatnkhl-byte",
+              "https://www.linkedin.com/in/nikhil-goswami-798011445/",
               "https://github.com/isthatnkhl-byte/browzzer",
               "https://github.com/isthatnkhl-byte/vizzard-browser/releases"
             ],
@@ -214,26 +230,6 @@
           }
         ]
       }
-    </script>
-
-    <!-- Dynamic Canonical & Absolute Social Card URL Resolver -->
-    <script>
-      (function () {
-        try {
-          var origin = window.location.origin;
-          var pageUrl = origin + window.location.pathname;
-          var canon = document.getElementById('canonical-url');
-          if (canon) canon.setAttribute('href', pageUrl);
-          var ogUrl = document.getElementById('og-url');
-          if (ogUrl) ogUrl.setAttribute('content', pageUrl);
-          var ogImg = document.getElementById('og-image');
-          if (ogImg) ogImg.setAttribute('content', origin + '/assets/aistudio/image_f33e85e0.png');
-          var twImg = document.getElementById('twitter-image');
-          if (twImg) twImg.setAttribute('content', origin + '/assets/aistudio/image_f33e85e0.png');
-          var ogLogo = document.getElementById('og-logo');
-          if (ogLogo) ogLogo.setAttribute('content', origin + '/logo.png');
-        } catch (e) {}
-      })();
     </script>
 
     <link rel="preload" href="/companions/koda.glb" as="fetch" crossorigin />

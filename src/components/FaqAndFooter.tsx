@@ -284,9 +284,10 @@ export function FaqAndFooter({ onOpenDownload, onSeeHowItWorks }: FaqAndFooterPr
               </a>
 
               <a
-                href="#contact"
-                onClick={(e) => e.preventDefault()}
-                aria-label="LinkedIn profile (link coming soon)"
+                href="https://www.linkedin.com/in/nikhil-goswami-798011445/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 title="LinkedIn"
                 className="w-12 h-12 rounded-[3px] bg-[#FBF4EA] dark:bg-[#261E19] border border-[#2D201A]/18 dark:border-[#FAF4EB]/18 text-[#2D201A] dark:text-[#FAF4EB] flex items-center justify-center hover:bg-[#3550DA] hover:text-[#FFFCF5] hover:border-[#3550DA] transition-colors cursor-pointer"
               >
