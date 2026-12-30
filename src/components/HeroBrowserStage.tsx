@@ -5,7 +5,90 @@ import { Chibi3D } from './Chibi3D';
 import { wakeKodaAnimationBake } from '../three/kodaSnapshotCache';
 import { ReelSection, UNSLOP_EASE, ViewportMarquee } from './MotionPrimitives';
 import { QuotientAsciiCluster, QuotientCloudSticker } from './SketchDoodles';
-import { VizzardChatShowcase } from './VizzardChatShowcase';
+
+const LIVE_PREVIEW_VIDEO_SRC =
+  '/assets/aistudio/d6995c70-caad-46dc-b0fe-3c1638e36ad4_8581128a.mp4';
+
+/**
+ * Silent, non-interactive looping live preview of Vizzard Browser running a workflow.
+ * Enforces zero audio, zero native controls, and seamless playback whenever visible.
+ */
+function LivePortalVideoPreview() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = containerRef.current;
+    if (!video || !container) return;
+
+    const forceMutedPlay = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      if (video.paused) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+
+    forceMutedPlay();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          forceMutedPlay();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { rootMargin: '320px 0px', threshold: 0.01 },
+    );
+
+    observer.observe(container);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        const rect = container.getBoundingClientRect();
+        const isNearViewport = rect.bottom > -320 && rect.top < window.innerHeight + 320;
+        if (isNearViewport) forceMutedPlay();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      onContextMenu={(e) => e.preventDefault()}
+      className="relative w-full aspect-video rounded-[14px] sm:rounded-[20px] overflow-hidden border border-[#FBF4EA]/45 dark:border-[#FAF4EB]/14 bg-[#FAF8F4] dark:bg-[#15100D] shadow-[0_28px_72px_rgba(45,32,26,0.22)] dark:shadow-[0_32px_84px_rgba(0,0,0,0.62)] select-none"
+    >
+      <video
+        ref={videoRef}
+        src={LIVE_PREVIEW_VIDEO_SRC}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        tabIndex={-1}
+        aria-label="Vizzard Browser live workflow preview"
+        className="block h-full w-full object-cover pointer-events-none select-none"
+      />
+    </div>
+  );
+}
 
 interface HeroBrowserStageProps {
   heroUnlocked: boolean;
@@ -668,8 +751,6 @@ export function HeroBrowserStage({
   externalLocked = false,
   onHeroComplete,
   onHeroRelock,
-  onOpenDownload,
-  selectedCompanionId,
 }: HeroBrowserStageProps) {
   const [wordIndex, setWordIndex] = useState(heroUnlocked ? HERO_STEPS.length - 1 : 0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -946,7 +1027,7 @@ export function HeroBrowserStage({
       </section>
 
       {/* =====================================================================
-          PART 2: AUTHENTIC vizzard://chat BROWSER INTERFACE — FEATHERED ORANGE THEME SECTION
+          PART 2: LIVE VIZZARD BROWSER PREVIEW VIDEO — FEATHERED ORANGE THEME SECTION
           ===================================================================== */}
       <ReelSection id="live-portal">
         <section className="relative py-24 sm:py-36 gouache-orange-slab transition-colors duration-300 overflow-x-clip isolate">
@@ -973,12 +1054,7 @@ export function HeroBrowserStage({
             <QuotientCloudSticker className="hidden lg:block absolute -top-8 right-10 w-24 h-16 pointer-events-none z-20" />
 
             <div className="relative z-20">
-              <VizzardChatShowcase
-                key={selectedCompanionId}
-                variant="full"
-                selectedId={selectedCompanionId}
-                onOpenDownload={onOpenDownload}
-              />
+              <LivePortalVideoPreview />
             </div>
           </div>
         </section>
