@@ -1,0 +1,37 @@
+{
+  "name": "Vizzard Browser — Free Open-Source AI Browser",
+  "short_name": "Vizzard AI",
+  "description": "Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FCF9F4",
+  "theme_color": "#F5EFE2",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

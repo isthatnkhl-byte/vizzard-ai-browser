@@ -6,18 +6,236 @@
     <meta name="theme-color" content="#FCF9F4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#120E0C" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Vizzard Browser — Free, Open-Source AI Browser</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Vizzard Browser" />
+    <meta name="application-name" content="Vizzard Browser" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Vizzard Browser — Free Open-Source AI Browser</title>
+    <meta
+      name="title"
+      content="Vizzard Browser — Free Open-Source AI Browser"
+    />
     <meta
       name="description"
-      content="Vizzard is a free, open-source Chromium AI browser built for your own API keys, MCP apps, local CLIs, isolated workspaces, and privacy tools."
+      content="Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN. Download free."
     />
-    <meta property="og:title" content="Vizzard Browser — Free, Open-Source AI Browser" />
+    <meta
+      name="keywords"
+      content="Vizzard Browser, Vizzard AI, Vizzard, Vizzard AI Browser, AI Browser, browser, open-source AI browser, Chromium AI browser, privacy browser, AI tab automation, MCP browser, offline document studio, built-in VPN browser"
+    />
+    <meta name="author" content="Nikhil Goswami" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Cleaned Vz Brand Icons & Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Canonical URL (updated dynamically to active origin in runtime script below) -->
+    <link id="canonical-url" rel="canonical" href="https://ais-pre-c37ssxvuzg3uyig5ooe5wu-86568992392.asia-east1.run.app/" />
+
+    <!-- OpenGraph Social Share Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vizzard Browser" />
+    <meta property="og:locale" content="en_US" />
+    <meta id="og-url" property="og:url" content="https://ais-pre-c37ssxvuzg3uyig5ooe5wu-86568992392.asia-east1.run.app/" />
+    <meta property="og:title" content="Vizzard Browser — Free Open-Source AI Browser" />
     <meta
       property="og:description"
-      content="Free, open-source Chromium browser with native AI tab control, offline studio tools, Shield adblock, and per-workspace VPN."
+      content="Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN. Download free."
     />
-    <meta property="og:type" content="website" />
+    <meta id="og-image" property="og:image" content="/assets/aistudio/image_f33e85e0.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1918" />
+    <meta property="og:image:height" content="1013" />
+    <meta
+      property="og:image:alt"
+      content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser"
+    />
+    <meta id="og-logo" property="og:logo" content="/logo.png" />
+
+    <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vizzard Browser — Free Open-Source AI Browser" />
+    <meta
+      name="twitter:description"
+      content="Vizzard (Vizzard AI) is a free, open-source Chromium AI browser with multi-model chat, tab automation, offline docs, adblock, and VPN. Download free."
+    />
+    <meta id="twitter-image" name="twitter:image" content="/assets/aistudio/image_f33e85e0.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser"
+    />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Vizzard Browser",
+            "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
+            "description": "Official showcase and download site for Vizzard Browser — the free, open-source Chromium AI browser with multi-model chat, tab automation, offline document studio, tracker shield, and per-workspace VPN.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Vizzard Browser",
+            "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+            "softwareVersion": "1.5.6",
+            "description": "Vizzard (Vizzard AI) is a free, open-source Chromium AI browser built for your own API keys, MCP apps, local CLIs, isolated workspaces, offline document editing, tracker blocking, and per-workspace VPN.",
+            "downloadUrl": "https://github.com/isthatnkhl-byte/vizzard-browser/releases/download/v1.5.6/VizzardSetup.exe",
+            "codeRepository": "https://github.com/isthatnkhl-byte/browzzer",
+            "isAccessibleForFree": true,
+            "logo": "/logo.png",
+            "image": "/assets/aistudio/image_f33e85e0.png",
+            "screenshot": "/assets/aistudio/image_f33e85e0.png",
+            "keywords": "Vizzard Browser, Vizzard AI, Vizzard, Vizzard AI Browser, AI browser, browser, open-source browser, Chromium",
+            "featureList": [
+              "Multi-model AI chat (Gemini, Claude, OpenAI, DeepSeek, Kimi, Ollama)",
+              "Native AI browser tab control and parallel subagent automation",
+              "Local MCP server and WebMCP page tools",
+              "Offline Document Studio for Word, Slides, Sheets, CSV, Markdown, and PDFs",
+              "Cookie-isolated workspaces with per-workspace WireGuard, WARP, and Tor VPN",
+              "Tracker Shield adblock and AES-256 local password & 2FA vault",
+              "Trust Gate safety checks with human takeover for logins and CAPTCHAs"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Nikhil Goswami",
+              "url": "https://github.com/isthatnkhl-byte",
+              "email": "mailto:nikhilggoswami5380@gmail.com"
+            }
+          },
+          {
+            "@type": "Organization",
+            "name": "Vizzard Browser",
+            "alternateName": ["Vizzard", "Vizzard AI", "Vizzard AI Browser"],
+            "logo": "/logo.png",
+            "sameAs": [
+              "https://github.com/isthatnkhl-byte",
+              "https://github.com/isthatnkhl-byte/browzzer",
+              "https://github.com/isthatnkhl-byte/vizzard-browser/releases"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "nikhilggoswami5380@gmail.com",
+              "contactType": "customer support"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Vizzard Browser really free and open source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes—completely free with zero subscriptions. Grab the Windows installer from GitHub Releases or run directly from source on macOS and Linux."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI keys and models work inside Vizzard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bring Gemini, Claude, OpenAI, DeepSeek, Kimi, OpenRouter, Groq, or offline Ollama models—plus automatic backup fallbacks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Vizzard connect external AI apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Link ChatGPT, Claude, or Antigravity over local MCP, expose WebMCP page tools, or run local CLI bots right inside the sidebar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can Document Studio edit offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Create and edit Markdown, CSV, JSON, Word, Slides, and spreadsheets with safe formulas—plus merge, split, and annotate PDFs offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which platforms are supported right now?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Windows ships with a one-click installer on GitHub. macOS and Linux run straight from source, with Android coming soon."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when an agent hits a login or captcha?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vizzard detects Turnstile, reCAPTCHA, and sign-in walls automatically, pauses safely, and hands you a live canvas for instant takeover."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are VPN tunnels and downloads protected?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bind WireGuard, WARP, or Tor per workspace with a fail-closed kill switch, leak guard, and automatic file quarantine."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my browsing data stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Everything—workspaces, history search, and your AES-256 Password & 2FA Vault—lives locally in your OS folder."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Dynamic Canonical & Absolute Social Card URL Resolver -->
+    <script>
+      (function () {
+        try {
+          var origin = window.location.origin;
+          var pageUrl = origin + window.location.pathname;
+          var canon = document.getElementById('canonical-url');
+          if (canon) canon.setAttribute('href', pageUrl);
+          var ogUrl = document.getElementById('og-url');
+          if (ogUrl) ogUrl.setAttribute('content', pageUrl);
+          var ogImg = document.getElementById('og-image');
+          if (ogImg) ogImg.setAttribute('content', origin + '/assets/aistudio/image_f33e85e0.png');
+          var twImg = document.getElementById('twitter-image');
+          if (twImg) twImg.setAttribute('content', origin + '/assets/aistudio/image_f33e85e0.png');
+          var ogLogo = document.getElementById('og-logo');
+          if (ogLogo) ogLogo.setAttribute('content', origin + '/logo.png');
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="preload" href="/companions/koda.glb" as="fetch" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +258,25 @@
   </head>
   <body class="bg-[#FCF9F4] text-[#31231D] dark:bg-[#120E0C] dark:text-[#FAF5EE] antialiased selection:bg-[#445BD1]/20 selection:text-[#31231D] dark:selection:bg-[#8A9DFF]/28 dark:selection:text-[#FAF5EE]">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Vizzard Browser — Free, Open-Source AI Browser</h1>
+        <p>
+          Vizzard (Vizzard AI / Vizzard AI Browser) is a free, open-source Chromium browser built
+          for multi-model AI chat, autonomous tab control, MCP apps, local CLIs, offline document
+          editing, tracker blocking, and per-workspace VPN tunnels.
+        </p>
+        <p>
+          <a href="https://github.com/isthatnkhl-byte/vizzard-browser/releases/download/v1.5.6/VizzardSetup.exe">
+            Download Vizzard Browser for Windows (v1.5.6)
+          </a>
+          ·
+          <a href="https://github.com/isthatnkhl-byte/browzzer">
+            View Vizzard Browser Source Code on GitHub
+          </a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

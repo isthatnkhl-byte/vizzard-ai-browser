@@ -100,6 +100,7 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
               <div className="flex items-center gap-7 min-w-0">
                 <a
                   href="#"
+                  aria-label="Vizzard Browser — Free Open-Source AI Browser Home"
                   onClick={() => setActiveSection(null)}
                   className="inline-flex items-center gap-2.5 text-[19px] font-display font-bold tracking-[-0.025em] text-[#2D201A] dark:text-[#FAF4EB] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3550DA] group"
                 >

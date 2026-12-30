@@ -357,13 +357,14 @@ export function FaqAndFooter({ onOpenDownload, onSeeHowItWorks }: FaqAndFooterPr
               <div>
                 <a
                   href="#"
+                  aria-label="Vizzard Browser — Free Open-Source AI Browser Home"
                   className="inline-flex items-center gap-2.5 text-[21px] font-display font-bold tracking-[-0.025em] text-[#2D201A] dark:text-[#FAF4EB]"
                 >
                   <VizzardLogo className="w-7 h-7" />
                   <span>Vizzard</span>
                 </a>
-                <p className="mt-2.5 text-[13.5px] text-[#2D201A]/68 dark:text-[#FAF4EB]/68 max-w-[32ch]">
-                  Free open-source Chromium browser with local Document Studio, Shield, and BYO AI.
+                <p className="mt-2.5 text-[13.5px] text-[#2D201A]/68 dark:text-[#FAF4EB]/68 max-w-[34ch]">
+                  Free, open-source Chromium AI browser with local Document Studio, Shield, VPN, and BYO AI.
                 </p>
               </div>
 
