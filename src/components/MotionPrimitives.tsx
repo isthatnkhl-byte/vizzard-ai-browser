@@ -10,7 +10,6 @@ import {
   motion,
   useInView,
   useScroll,
-  useSpring,
   useTransform,
 } from 'motion/react';
 
@@ -177,28 +176,14 @@ export function ReelSection({
         : [-16, 0, 0, 24],
   );
 
-  const opacity = useTransform(
-    scrollYProgress,
-    mode === 'hero'
-      ? [0, 0.1, 1]
-      : mode === 'footer'
-        ? [0, 0.65, 1]
-        : [0, 0.18, 0.82, 1],
-    mode === 'hero'
-      ? [1, 1, 0.82]
-      : mode === 'footer'
-        ? [0.88, 1, 1]
-        : [0.9, 1, 1, 0.88],
-  );
-
   return (
     <div ref={outerRef} id={id} className={`relative w-full ${className}`}>
       <motion.div
         style={{
           scale,
           y,
-          opacity,
           transformOrigin: '50% 50%',
+          contain: 'layout style',
         }}
         className="relative w-full will-change-transform"
       >
@@ -213,17 +198,11 @@ export function ReelSection({
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 26,
-    mass: 0.45,
-    restDelta: 0.0005,
-  });
 
   return (
     <motion.div
       aria-hidden="true"
-      style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+      style={{ scaleX: scrollYProgress, transformOrigin: '0% 50%' }}
       className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-gradient-to-r from-[#6D28D9] via-[#0D9488] to-[#E14D2A] dark:from-[#A78BFA] dark:via-[#2DD4BF] dark:to-[#FF8562] opacity-85 pointer-events-none will-change-transform"
     />
   );
@@ -298,6 +277,7 @@ export function CurtainDivider() {
       aria-hidden="true"
       className="pointer-events-none relative w-full h-16 sm:h-24 overflow-hidden flex opacity-85"
       style={{
+        contain: 'layout paint style',
         maskImage: 'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
         WebkitMaskImage: 'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
       }}
@@ -509,13 +489,8 @@ export function ScrollDepthFrame({
     target: ref,
     offset: ['start end', 'center center'],
   });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 55,
-    damping: 22,
-    mass: 1.1,
-  });
-  const scale = useTransform(smoothProgress, [0, 1], [0.972, 1]);
-  const y = useTransform(smoothProgress, [0, 1], [28, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.972, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
 
   return (
     <div ref={ref} className={className}>

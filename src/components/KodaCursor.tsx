@@ -113,6 +113,8 @@ export function KodaCursor() {
       }
     };
 
+    let lastTarget: HTMLElement | null = null;
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       if (!visible) {
@@ -122,7 +124,10 @@ export function KodaCursor() {
       targetX = e.clientX;
       targetY = e.clientY;
       const targetEl = e.target as HTMLElement | null;
-      isInteractive = Boolean(targetEl?.closest(INTERACTIVE_SELECTOR));
+      if (targetEl !== lastTarget) {
+        lastTarget = targetEl;
+        isInteractive = Boolean(targetEl?.closest(INTERACTIVE_SELECTOR));
+      }
       scheduleCommit();
     };
 
@@ -170,19 +175,29 @@ export function KodaCursor() {
     >
       <div
         ref={innerRef}
-        className="w-[46px] h-[46px] origin-[10px_8px] will-change-transform drop-shadow-[0_6px_12px_rgba(25,18,14,0.28)] dark:drop-shadow-[0_6px_14px_rgba(0,0,0,0.62)]"
+        className="relative w-[46px] h-[46px] origin-[10px_8px] will-change-transform"
       >
-        {headUrl ? (
-          <img
-            src={headUrl}
-            alt=""
-            draggable={false}
-            decoding="async"
-            className="w-full h-full object-contain select-none"
-          />
-        ) : (
-          <KodaHeadFallbackSvg />
-        )}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[6px] translate-y-[4px] rounded-full opacity-35 dark:opacity-55"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(25,18,14,0.65) 0%, rgba(25,18,14,0) 70%)',
+          }}
+        />
+        <div className="relative z-10 w-full h-full">
+          {headUrl ? (
+            <img
+              src={headUrl}
+              alt=""
+              draggable={false}
+              decoding="async"
+              className="w-full h-full object-contain select-none"
+            />
+          ) : (
+            <KodaHeadFallbackSvg />
+          )}
+        </div>
       </div>
     </div>
   );

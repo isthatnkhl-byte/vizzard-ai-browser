@@ -4,8 +4,10 @@ import { TESTIMONIALS } from '../data/vizzardData';
 import { ReelSection, Reveal, ViewportMarquee } from './MotionPrimitives';
 import {
   QuotientAsciiCluster,
+  SketchBookmarkRibbon,
   SketchMarginSparkle,
   SketchMarginUnderline,
+  SketchSquiggleRule,
 } from './SketchDoodles';
 
 const QUOTE_ACCENTS = [
@@ -39,7 +41,7 @@ export function PricingSection() {
                   <span>more</span>
                   <SketchMarginUnderline
                     color="var(--accent-orange)"
-                    className="w-full h-3 -mt-0.5 pointer-events-none"
+                    className="h-3 -bottom-1"
                   />
                 </span>{' '}
                 with Vizzard.
@@ -47,9 +49,11 @@ export function PricingSection() {
               <p className="mt-3 text-[15px] sm:text-[16.5px] leading-[1.56] text-[#2D201A]/74 dark:text-[#FAF4EB]/74 max-w-[44ch]">
                 From offline document workflows to isolated research profiles, lean teams run daily work inside Vizzard.
               </p>
+              <SketchSquiggleRule color="var(--accent-pink)" className="mt-4 w-32 h-3 opacity-80" />
             </div>
 
             <div className="flex items-center gap-4 self-start lg:self-end shrink-0">
+              <SketchBookmarkRibbon className="hidden md:block w-12 h-15 -rotate-6 shrink-0" />
               <QuotientAsciiCluster
                 variant="ink"
                 align="right"

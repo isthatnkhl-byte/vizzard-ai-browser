@@ -23,6 +23,8 @@ import {
   SketchKeyTag,
   SketchNotebookStudio,
   SketchShieldSeal,
+  SketchTerminalCard,
+  SketchVaultPadlock,
 } from './SketchDoodles';
 
 type TunnelId = 'wireguard' | 'warp' | 'tor' | 'socks5';
@@ -402,6 +404,7 @@ function TrustGateSection() {
                   04 · Trust Gate &amp; Handoff
                 </p>
                 <SketchShieldSeal className="w-8 h-8" />
+                <SketchTerminalCard className="hidden sm:block w-10 h-8 -rotate-3" />
               </div>
               <h2
                 className="font-display font-semibold tracking-[-0.03em] leading-[1.06] text-[#2D201A] dark:text-[#FAF4EB]"
@@ -577,7 +580,10 @@ function StudioVaultChromeSection() {
               <p className="text-[14.5px] sm:text-[15.5px] leading-[1.58] text-[#31231D]/70 dark:text-[#FAF5EE]/70 max-w-[44ch]">
                 Create spreadsheets, edit PDFs offline, store 2FA codes, and search history from one desktop app.
               </p>
-              <SketchKeyTag className="hidden sm:block w-14 h-14 shrink-0" />
+              <div className="hidden sm:flex items-end gap-1.5 shrink-0">
+                <SketchVaultPadlock className="w-12 h-12 -rotate-3" />
+                <SketchKeyTag className="w-13 h-13 rotate-3" />
+              </div>
             </BlurFade>
           </div>
 

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { VIZZARD_GITHUB_URL, VIZZARD_RELEASES_URL } from '../data/vizzardData';
 import { UNSLOP_CURVE } from './MagicUnslopPrimitives';
 import { SketchShieldSeal } from './SketchDoodles';
@@ -68,24 +68,16 @@ export function EthiackCurtainStage({
   onSeeHowItWorks,
 }: EthiackCurtainStageProps) {
   const runwayRef = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress: rawProgress } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: runwayRef,
     offset: ['start start', 'end end'],
-  });
-  const scrollYProgress = useSpring(rawProgress, {
-    stiffness: 75,
-    damping: 26,
-    mass: 0.85,
   });
 
   const { scrollYProgress: reelProgress } = useScroll({
     target: runwayRef,
     offset: ['start end', 'end start'],
   });
-  const reelScale = useTransform(reelProgress, [0, 0.24, 0.76, 1], [0.92, 1, 1, 0.9]);
-  const reelRotateX = useTransform(reelProgress, [0, 0.24, 0.76, 1], [-8, 0, 0, 8]);
-  const reelRadius = useTransform(reelProgress, [0, 0.24, 0.76, 1], [24, 0, 0, 24]);
-  const reelShade = useTransform(reelProgress, [0, 0.24, 0.76, 1], [0.08, 0, 0, 0.12]);
+  const reelScale = useTransform(reelProgress, [0, 0.24, 0.76, 1], [0.955, 1, 1, 0.95]);
 
   // Phase 1: Clean solid opening statement
   const stageOneOpacity = useTransform(scrollYProgress, [0.34, 0.6], [1, 0]);
@@ -107,17 +99,13 @@ export function EthiackCurtainStage({
       className="relative w-full overflow-x-clip"
     >
       <div ref={runwayRef} className="relative h-[225vh] sm:h-[295vh] w-full">
-        <div
-          className="sticky top-0 h-[100svh] w-full"
-          style={{ perspective: '1350px', perspectiveOrigin: '50% 50%' }}
-        >
+        <div className="sticky top-0 h-[100svh] w-full">
           <motion.div
             style={{
               scale: reelScale,
-              rotateX: reelRotateX,
-              borderRadius: reelRadius,
               backgroundColor: 'var(--curtain-stage-bg)',
               transformOrigin: '50% 50%',
+              contain: 'layout paint style',
             }}
             className="relative h-full w-full overflow-hidden will-change-transform ring-1 ring-[#31231D]/[0.08] dark:ring-[#9CB0FF]/[0.12]"
           >
@@ -311,12 +299,6 @@ export function EthiackCurtainStage({
               </div>
             </motion.div>
 
-            {/* Subtle curved-reel shading on entry & exit */}
-            <motion.div
-              aria-hidden="true"
-              style={{ opacity: reelShade }}
-              className="pointer-events-none absolute inset-0 z-40 bg-[#EAD7BD] dark:bg-[#05060E]"
-            />
           </motion.div>
         </div>
       </div>

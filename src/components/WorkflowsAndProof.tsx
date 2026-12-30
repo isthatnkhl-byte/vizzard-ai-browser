@@ -211,7 +211,7 @@ export function WorkflowsAndProof({
                       onMouseEnter={() => setActiveDisciplineIdx(idx)}
                       onFocus={() => setActiveDisciplineIdx(idx)}
                       onClick={() => setActiveDisciplineIdx(idx)}
-                      className={`relative text-left py-4 pl-6 pr-3 flex items-baseline gap-4 transition-all duration-200 cursor-pointer ${
+                      className={`relative text-left py-4 pl-6 pr-3 flex items-baseline gap-4 transition-opacity duration-200 cursor-pointer ${
                         isActive
                           ? 'opacity-100'
                           : 'opacity-40 hover:opacity-75'
@@ -301,7 +301,7 @@ export function WorkflowsAndProof({
                         <button
                           type="button"
                           onClick={() => onLaunchInHero(activeDiscipline.companionId)}
-                          className="min-h-[42px] sm:min-h-[38px] px-4 rounded-[3px] bg-[#2D201A] dark:bg-[#FAF4EB] text-[#FBF4EA] dark:text-[#130F0C] text-xs font-medium inline-flex items-center gap-1.5 hover:opacity-90 active:scale-[0.97] transition-all shrink-0 cursor-pointer"
+                          className="min-h-[42px] sm:min-h-[38px] px-4 rounded-[3px] bg-[#2D201A] dark:bg-[#FAF4EB] text-[#FBF4EA] dark:text-[#130F0C] text-xs font-medium inline-flex items-center gap-1.5 hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] duration-150 shrink-0 cursor-pointer"
                         >
                           <span>Try live</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />

@@ -38,7 +38,7 @@ export function SmoothScrollProvider({
       duration: 1.45,
       easing: SILK_EASE,
       smoothWheel: true,
-      syncTouch: true,
+      syncTouch: false,
       wheelMultiplier: 0.65,
       touchMultiplier: 0.92,
       autoRaf: false,

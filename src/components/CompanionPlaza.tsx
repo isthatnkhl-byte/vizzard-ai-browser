@@ -23,6 +23,7 @@ import {
 } from './MotionPrimitives';
 import {
   QuotientChecklistSticker,
+  SketchCompassGlobe,
   SketchCurvedArrow,
   SketchMarginSparkle,
   SketchMarginUnderline,
@@ -368,8 +369,11 @@ export function CompanionPlaza({
           <div className="hidden md:block absolute -left-2 top-0 pointer-events-none">
             <SketchPaperPlane className="w-24 h-20 -rotate-6" />
           </div>
-          <div className="hidden md:block absolute right-4 top-2 pointer-events-none">
-            <SketchMarginSparkle className="w-8 h-8" color="var(--accent-yellow)" />
+          <div className="hidden md:block absolute right-0 -top-2 pointer-events-none">
+            <SketchCompassGlobe className="w-20 h-20 rotate-6" />
+          </div>
+          <div className="hidden md:block absolute right-20 top-2 pointer-events-none">
+            <SketchMarginSparkle className="w-6 h-6" color="var(--accent-yellow)" />
           </div>
 
           <h2
@@ -381,7 +385,7 @@ export function CompanionPlaza({
               <AnimatedNumber value={1.8} decimals={1} suffix=" billion" />
               <SketchMarginUnderline
                 color="var(--accent-orange)"
-                className="w-full h-3.5 -mt-1.5"
+                className="h-3.5 -bottom-1.5"
               />
             </span>{' '}
             websites, Vizzard can use them all

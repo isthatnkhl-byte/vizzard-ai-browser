@@ -8,8 +8,11 @@ import { ReelSection, Reveal, StaggerGroup, StaggerItem, UNSLOP_EASE } from './M
 import {
   QuotientAsciiCluster,
   QuotientMegaphoneShowcase,
+  SketchCursorTrail,
   SketchKeyTag,
   SketchMarginSparkle,
+  SketchTabStack,
+  SketchTerminalCard,
 } from './SketchDoodles';
 
 interface FeatureBentoProps {
@@ -218,9 +221,13 @@ export function FeatureBento({ onOpenDownload }: FeatureBentoProps) {
       <ReelSection id="features">
         <section className="pt-16 sm:pt-28 pb-0 band-quotient-cream transition-colors duration-300 overflow-x-clip">
           <div className="max-w-[1200px] mx-auto px-3 sm:px-6 lg:px-8">
-            {/* Centered Editorial Header with Megaphone Artwork */}
-            <Reveal className="max-w-[660px] mx-auto text-center flex flex-col items-center">
-              <QuotientMegaphoneShowcase className="w-60 h-36 sm:w-80 sm:h-44 -mb-1" />
+            {/* Centered Editorial Header with Hand-Drawn Browser Diorama */}
+            <Reveal className="max-w-[760px] mx-auto text-center flex flex-col items-center">
+              <div className="flex items-end justify-center gap-3 sm:gap-5 -mb-1">
+                <SketchTabStack className="hidden md:block w-24 h-20 -rotate-6 shrink-0 mb-3" />
+                <QuotientMegaphoneShowcase className="w-60 h-36 sm:w-80 sm:h-44" />
+                <SketchTerminalCard className="hidden md:block w-24 h-20 rotate-6 shrink-0 mb-3" />
+              </div>
 
               <h2
                 className="font-display font-semibold tracking-[-0.03em] leading-[1.05] text-[#2D201A] dark:text-[#FAF4EB]"
@@ -275,6 +282,7 @@ export function FeatureBento({ onOpenDownload }: FeatureBentoProps) {
                 align="right"
                 className="hidden sm:block absolute top-1 right-2 z-10 opacity-85"
               />
+              <SketchCursorTrail className="hidden lg:block pointer-events-none absolute -top-10 left-2 w-24 h-18 rotate-6 z-10 opacity-92" />
               <QuotientAsciiCluster
                 variant="light"
                 align="left"

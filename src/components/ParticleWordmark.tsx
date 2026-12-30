@@ -397,10 +397,10 @@ export const ParticleWordmark = memo(function ParticleWordmark({
       {/* Unclipped, ultra-soft feathered black glow behind white particles in Dark mode */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-14 -inset-y-9 rounded-full opacity-0 dark:opacity-100 blur-[32px] sm:blur-[42px]"
+        className="pointer-events-none absolute -inset-x-16 -inset-y-10 rounded-full opacity-0 dark:opacity-100"
         style={{
           background:
-            'radial-gradient(ellipse 68% 60% at 50% 52%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 50%, rgba(0, 0, 0, 0) 82%)',
+            'radial-gradient(ellipse 76% 68% at 50% 52%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.32) 48%, rgba(0, 0, 0, 0) 80%)',
         }}
       />
       {/* Transparent bleed canvas around tight inline box eliminates edge clipping & vertical seam */}

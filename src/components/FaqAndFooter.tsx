@@ -22,10 +22,12 @@ import {
 import {
   QuotientAsciiCluster,
   QuotientFooterArtwork,
+  SketchCompassGlobe,
   SketchMarginSparkle,
   SketchMarginUnderline,
   SketchPaperPlane,
   SketchPieCard,
+  SketchVaultPadlock,
 } from './SketchDoodles';
 import { VizzardLogo } from './VizzardLogo';
 
@@ -59,15 +61,16 @@ export function FaqAndFooter({ onOpenDownload, onSeeHowItWorks }: FaqAndFooterPr
                     <span>default</span>
                     <SketchMarginUnderline
                       color="var(--accent-green)"
-                      className="w-full h-3 -mt-0.5 pointer-events-none"
+                      className="h-3 -bottom-1"
                     />
                   </span>
                   , encrypted on disk
                 </h2>
               </div>
 
-              <div className="flex items-center gap-4 self-start md:self-auto">
-                <SketchPieCard className="hidden sm:block w-20 h-20 -rotate-3 shrink-0" />
+              <div className="flex items-center gap-3 self-start md:self-auto">
+                <SketchVaultPadlock className="hidden sm:block w-16 h-16 -rotate-3 shrink-0" />
+                <SketchPieCard className="hidden md:block w-16 h-16 rotate-3 shrink-0" />
                 <button
                   type="button"
                   onClick={() => onOpenDownload()}
@@ -122,7 +125,7 @@ export function FaqAndFooter({ onOpenDownload, onSeeHowItWorks }: FaqAndFooterPr
                         <span>Frequently</span>
                         <SketchMarginUnderline
                           color="var(--accent-orange)"
-                          className="w-full h-3 -mt-0.5 pointer-events-none"
+                          className="h-3 -bottom-1"
                         />
                       </span>{' '}
                       asked
@@ -252,6 +255,8 @@ export function FaqAndFooter({ onOpenDownload, onSeeHowItWorks }: FaqAndFooterPr
           align="right"
           className="hidden sm:block absolute bottom-32 right-10 opacity-85"
         />
+        <SketchPaperPlane className="hidden lg:block pointer-events-none absolute top-24 right-14 w-24 h-20 rotate-6 opacity-90" />
+        <SketchCompassGlobe className="hidden lg:block pointer-events-none absolute bottom-20 left-12 w-24 h-24 -rotate-6 opacity-90" />
 
         <div className="relative z-10 max-w-[700px] mx-auto">
           <p className="font-arch font-bold text-[12px] uppercase tracking-[0.1em] text-[#FFFCF5]/88 mb-2.5">

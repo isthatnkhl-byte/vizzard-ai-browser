@@ -4,7 +4,12 @@ import { TRUSTED_COMPANIES } from '../data/vizzardData';
 import { Chibi3D } from './Chibi3D';
 import { wakeKodaAnimationBake } from '../three/kodaSnapshotCache';
 import { ReelSection, UNSLOP_EASE, ViewportMarquee } from './MotionPrimitives';
-import { QuotientAsciiCluster, QuotientCloudSticker } from './SketchDoodles';
+import {
+  QuotientAsciiCluster,
+  QuotientCloudSticker,
+  SketchCursorTrail,
+  SketchTabStack,
+} from './SketchDoodles';
 
 const LIVE_PREVIEW_VIDEO_SRC =
   '/assets/aistudio/d6995c70-caad-46dc-b0fe-3c1638e36ad4_8581128a.mp4';
@@ -34,11 +39,22 @@ function LivePortalVideoPreview() {
       }
     };
 
-    forceMutedPlay();
+    const warmupObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          video.preload = 'auto';
+          warmupObserver.disconnect();
+        }
+      },
+      { rootMargin: '1100px 0px', threshold: 0 },
+    );
+
+    warmupObserver.observe(container);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
+          video.preload = 'auto';
           forceMutedPlay();
         } else if (!video.paused) {
           video.pause();
@@ -60,6 +76,7 @@ function LivePortalVideoPreview() {
     document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
+      warmupObserver.disconnect();
       observer.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
     };
@@ -69,6 +86,7 @@ function LivePortalVideoPreview() {
     <div
       ref={containerRef}
       onContextMenu={(e) => e.preventDefault()}
+      style={{ contain: 'layout paint style' }}
       className="relative w-full aspect-video rounded-[14px] sm:rounded-[20px] overflow-hidden border border-[#FBF4EA]/45 dark:border-[#FAF4EB]/14 bg-[#FAF8F4] dark:bg-[#15100D] shadow-[0_28px_72px_rgba(45,32,26,0.22)] dark:shadow-[0_32px_84px_rgba(0,0,0,0.62)] select-none"
     >
       <video
@@ -78,7 +96,7 @@ function LivePortalVideoPreview() {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         disablePictureInPicture
         disableRemotePlayback
         controlsList="nodownload noplaybackrate noremoteplayback"
@@ -1050,8 +1068,10 @@ export function HeroBrowserStage({
           />
 
           <div className="max-w-[1160px] mx-auto px-3 sm:px-6 lg:px-8 relative">
-            {/* Subtle Quotient paper cloud resting neatly above upper-right browser corner */}
+            {/* Hand-drawn sketchbook frame stamps resting lightly outside corners */}
+            <SketchCursorTrail className="hidden lg:block absolute -top-9 left-8 w-24 h-18 -rotate-6 pointer-events-none z-30" />
             <QuotientCloudSticker className="hidden lg:block absolute -top-8 right-10 w-24 h-16 pointer-events-none z-20" />
+            <SketchTabStack className="hidden lg:block absolute -bottom-10 -right-4 w-28 h-22 rotate-6 pointer-events-none z-30" />
 
             <div className="relative z-20">
               <LivePortalVideoPreview />

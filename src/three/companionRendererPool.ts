@@ -177,8 +177,10 @@ class SharedCompanionRendererPool {
     if (this.rectRefreshTimer !== null) return;
     this.rectRefreshTimer = window.setTimeout(() => {
       this.rectRefreshTimer = null;
-      this.refreshVisibleCenters();
-    }, 110);
+      requestAnimationFrame(() => {
+        this.refreshVisibleCenters();
+      });
+    }, 140);
   };
 
   private attachGlobalListeners(): void {

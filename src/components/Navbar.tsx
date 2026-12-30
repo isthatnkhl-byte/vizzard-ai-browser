@@ -94,7 +94,7 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
           </div>
 
           {/* Crisp Full-Width Speckled Parchment Hairline Bar */}
-          <div className="bg-[#FBF4EA]/94 dark:bg-[#130F0C]/94 backdrop-blur-md border-b border-[#2D201A]/18 dark:border-[#FAF4EB]/16">
+          <div className="bg-[#FBF4EA]/98 dark:bg-[#130F0C]/98 border-b border-[#2D201A]/18 dark:border-[#FAF4EB]/16">
             <div className="max-w-[1220px] mx-auto px-4 sm:px-6 h-14 md:h-[60px] flex items-center justify-between gap-4">
               {/* Brand Wordmark + Unboxed Quotient Links */}
               <div className="flex items-center gap-7 min-w-0">

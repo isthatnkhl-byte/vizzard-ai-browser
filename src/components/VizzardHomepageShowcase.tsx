@@ -1,6 +1,11 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Check, Moon, ShieldCheck, Sun } from 'lucide-react';
-import { SketchMarginSparkle, SketchMarginUnderline } from './SketchDoodles';
+import {
+  SketchBookmarkRibbon,
+  SketchMarginSparkle,
+  SketchMarginUnderline,
+  SketchTabStack,
+} from './SketchDoodles';
 import { VizzardLogo } from './VizzardLogo';
 
 interface VizzardHomepageShowcaseProps {
@@ -140,7 +145,9 @@ export function VizzardHomepageShowcase({
         className="pointer-events-none absolute -inset-x-[4%] inset-y-0 -z-10 gouache-vertical-feather vizzard-home-watercolor"
       />
 
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-8 lg:px-10 relative">
+        <SketchTabStack className="hidden lg:block pointer-events-none absolute -top-2 left-8 w-24 h-20 -rotate-6 opacity-92" />
+        <SketchBookmarkRibbon className="hidden lg:block pointer-events-none absolute top-0 right-10 w-14 h-18 rotate-6 opacity-92" />
         {/* Top Centered Editorial Headline with Real AI Model Company SVGs */}
         <div className="max-w-[820px] mx-auto text-center">
           <p className="inline-flex items-center gap-1.5 text-[12px] font-arch font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-[2px] bg-[#E8D8C6]/90 dark:bg-[#2A201B]/90 text-[#2D201A]/85 dark:text-[#FAF4EB]/85 mb-3 tabular-nums">
@@ -191,7 +198,7 @@ export function VizzardHomepageShowcase({
               <strong className="font-semibold">any model</strong>
               <SketchMarginUnderline
                 color="var(--accent-yellow)"
-                className="w-full h-3 -mt-0.5 pointer-events-none"
+                className="h-3 -bottom-1"
               />
             </span>{' '}
             at <strong className="font-semibold">any tab.</strong>
