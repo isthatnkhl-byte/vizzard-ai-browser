@@ -118,10 +118,12 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
                       <a
                         key={item.href}
                         href={item.href}
-                        className={`relative py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline ${
+                        aria-current={isActive ? 'location' : undefined}
+                        onClick={() => setActiveSection(item.id)}
+                        className={`relative inline-flex items-center min-h-[36px] px-1.5 -mx-1.5 rounded-[3px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3550DA] dark:focus-visible:ring-[#8A9DFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF4EA] dark:focus-visible:ring-offset-[#130F0C] ${
                           isActive
                             ? 'text-[#2D201A] dark:text-[#FAF4EB] font-semibold underline underline-offset-4 decoration-[#EC6A37] decoration-2'
-                            : 'text-[#2D201A]/75 dark:text-[#FAF4EB]/72 hover:text-[#2D201A] dark:hover:text-[#FAF4EB]'
+                            : 'text-[#2D201A]/82 dark:text-[#FAF4EB]/80 hover:text-[#2D201A] dark:hover:text-[#FAF4EB]'
                         }`}
                       >
                         {item.label}
@@ -179,7 +181,8 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
                   aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                   aria-expanded={mobileMenuOpen}
-                  className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[3px] border border-[#2D201A]/24 dark:border-[#FAF4EB]/22 bg-[#FFFCF5] dark:bg-[#1E1713] text-[#2D201A] dark:text-[#FAF4EB]"
+                  aria-controls="mobile-nav-drawer"
+                  className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[3px] border border-[#2D201A]/24 dark:border-[#FAF4EB]/22 bg-[#FFFCF5] dark:bg-[#1E1713] text-[#2D201A] dark:text-[#FAF4EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3550DA] dark:focus-visible:ring-[#8A9DFF]"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -190,6 +193,7 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
             <AnimatePresence>
               {mobileMenuOpen && (
                 <motion.div
+                  id="mobile-nav-drawer"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -198,17 +202,28 @@ export function Navbar({ visible, isDark, onToggleTheme, onOpenDownload }: Navba
                 >
                   <div className="px-4 py-3 space-y-1">
                     <nav className="flex flex-col" aria-label="Mobile navigation">
-                      {NAV_LINKS.map((item) => (
-                        <a
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="min-h-[46px] px-2 flex items-center justify-between text-[15px] font-medium text-[#2D201A] dark:text-[#FAF4EB] border-b border-[#2D201A]/10 dark:border-[#FAF4EB]/10"
-                        >
-                          <span>{item.label}</span>
-                          <span className="font-arch font-bold text-[12px] opacity-60">→</span>
-                        </a>
-                      ))}
+                      {NAV_LINKS.map((item) => {
+                        const isActive = activeSection === item.id;
+                        return (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            aria-current={isActive ? 'location' : undefined}
+                            onClick={() => {
+                              setActiveSection(item.id);
+                              setMobileMenuOpen(false);
+                            }}
+                            className={`min-h-[46px] px-2 flex items-center justify-between text-[15px] border-b border-[#2D201A]/10 dark:border-[#FAF4EB]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3550DA] ${
+                              isActive
+                                ? 'font-semibold text-[#2D201A] dark:text-[#FAF4EB]'
+                                : 'font-medium text-[#2D201A]/85 dark:text-[#FAF4EB]/85'
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            <span className="font-arch font-bold text-[12px] opacity-60" aria-hidden="true">→</span>
+                          </a>
+                        );
+                      })}
                     </nav>
                     <div className="pt-3 pb-1 grid grid-cols-2 gap-2">
                       <button

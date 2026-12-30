@@ -272,7 +272,7 @@ export function VizzardHomepageShowcase({
               height={1013}
               draggable={false}
               loading="eager"
-              decoding="sync"
+              decoding="async"
               aria-hidden={previewDark}
               className={`absolute inset-0 w-full h-full object-cover select-none transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 previewDark ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -285,7 +285,7 @@ export function VizzardHomepageShowcase({
               height={1008}
               draggable={false}
               loading="eager"
-              decoding="sync"
+              decoding="async"
               aria-hidden={!previewDark}
               className={`absolute inset-0 w-full h-full object-cover select-none transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 previewDark ? 'opacity-100' : 'opacity-0 pointer-events-none'

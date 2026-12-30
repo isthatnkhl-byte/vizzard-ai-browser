@@ -61,9 +61,17 @@ export function SmoothScrollProvider({
         : null;
     ro?.observe(document.documentElement);
 
-    const scrollToTarget = (href: string) => {
+    const scrollToTarget = (href: string, moveFocus: boolean) => {
       if (href === '#') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
         lenis.scrollTo(0, { duration: 1.5, easing: SILK_EASE });
+        return;
+      }
+
+      if (href === '#main-content') {
+        const main = document.getElementById('main-content');
+        main?.focus({ preventScroll: true });
+        main?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
 
@@ -74,8 +82,19 @@ export function SmoothScrollProvider({
 
       const dest = document.querySelector(href) as HTMLElement | null;
       if (dest) {
+        if (window.location.hash !== href) {
+          window.history.replaceState(null, '', href);
+        }
         lenis.resize();
-        lenis.scrollTo(dest, { offset: -74, duration: 1.55, easing: SILK_EASE });
+        lenis.scrollTo(dest, { offset: -78, duration: 1.45, easing: SILK_EASE });
+        if (moveFocus) {
+          const prevTabIndex = dest.getAttribute('tabindex');
+          if (prevTabIndex === null) dest.setAttribute('tabindex', '-1');
+          dest.focus({ preventScroll: true });
+          if (prevTabIndex === null) {
+            dest.addEventListener('blur', () => dest.removeAttribute('tabindex'), { once: true });
+          }
+        }
       }
     };
 
@@ -88,14 +107,27 @@ export function SmoothScrollProvider({
       if (!href) return;
 
       e.preventDefault();
-      if (href !== '#' && href !== '#companions' && !document.querySelector(href)) {
+      const moveFocus = e.detail === 0; // Keyboard activation (Enter / Space)
+      if (
+        href !== '#' &&
+        href !== '#companions' &&
+        href !== '#main-content' &&
+        !document.querySelector(href)
+      ) {
         window.dispatchEvent(new CustomEvent('vizzard:ensure-all-mounted'));
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => scrollToTarget(href));
-        });
+        let attempts = 0;
+        const waitForTarget = () => {
+          if (document.querySelector(href) || attempts >= 12) {
+            scrollToTarget(href, moveFocus);
+            return;
+          }
+          attempts += 1;
+          window.requestAnimationFrame(waitForTarget);
+        };
+        window.requestAnimationFrame(waitForTarget);
         return;
       }
-      scrollToTarget(href);
+      scrollToTarget(href, moveFocus);
     };
 
     document.addEventListener('click', handleAnchorClick);

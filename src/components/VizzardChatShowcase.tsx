@@ -447,6 +447,8 @@ export function VizzardChatShowcase({
             <img
               src="/assets/aistudio/image_e3cd7aec.png"
               alt="Attached GitHub tab preview returned in Vizzard agent chat showing Controlled by Koda takeover bar"
+              width={546}
+              height={396}
               draggable={false}
               loading="lazy"
               decoding="async"

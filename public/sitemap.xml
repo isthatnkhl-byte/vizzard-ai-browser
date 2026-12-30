@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://vizzardbrowser.vercel.app/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png</image:loc>
+      <image:title>Vizzard Browser — Light Mode Home Screen</image:title>
+      <image:caption>Vizzard AI Chromium browser homepage in light mode with Shield telemetry, Tunnel Pulse, and saved Favourites.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vizzardbrowser.vercel.app/assets/aistudio/Screenshot_2026-12-25_212427_e916fb22.png</image:loc>
+      <image:title>Vizzard Browser — Dark Mode Home Screen</image:title>
+      <image:caption>Vizzard AI Chromium browser homepage in dark mode with multi-model AI chat and built-in VPN controls.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vizzardbrowser.vercel.app/logo.png</image:loc>
+      <image:title>Vizzard Browser Vz Logo</image:title>
+      <image:caption>Official Vizzard Browser pixel-art Vz brand monogram icon.</image:caption>
+    </image:image>
   </url>
 </urlset>

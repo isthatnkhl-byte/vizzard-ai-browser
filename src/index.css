@@ -780,4 +780,16 @@ body::before {
     radial-gradient(ellipse 68% 45% at 50% 46%, rgba(164, 62, 24, 0.42) 0%, rgba(72, 54, 148, 0.22) 56%, transparent 86%);
 }
 
+/* Ensure fixed header never covers top shortcut anchor targets */
+#use-cases,
+#features,
+#security,
+#studio,
+#faq,
+#live-portal,
+#vizzard-home,
+#contact {
+  scroll-margin-top: 96px;
+}
+
 

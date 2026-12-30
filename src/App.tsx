@@ -64,10 +64,10 @@ export default function App() {
       cancelIdleCallback?: (id: number) => void;
     };
     if (win.requestIdleCallback) {
-      const id = win.requestIdleCallback(() => predecodeBelowFoldAssets(), { timeout: 2200 });
+      const id = win.requestIdleCallback(() => predecodeBelowFoldAssets(), { timeout: 4000 });
       return () => win.cancelIdleCallback?.(id);
     }
-    const timer = window.setTimeout(predecodeBelowFoldAssets, 1200);
+    const timer = window.setTimeout(predecodeBelowFoldAssets, 2500);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -109,6 +109,12 @@ export default function App() {
     <SmoothScrollProvider locked={scrollLocked} lockY={scrollLockY}>
       <MotionConfig reducedMotion="never">
         <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200 selection:bg-[#F27141]/22 selection:text-[#31231D] dark:selection:bg-[#FF8F66]/28 dark:selection:text-[#FAF5EE]">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-[4px] focus:bg-[#2D201A] focus:text-[#FBF4EA] dark:focus:bg-[#FAF4EB] dark:focus:text-[#130F0C] focus:text-sm focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#3550DA]"
+          >
+            Skip to main content
+          </a>
           <KodaCursor />
           {showFloatingChrome && <ScrollProgressBar />}
 
@@ -119,7 +125,7 @@ export default function App() {
             onOpenDownload={handleOpenDownload}
           />
 
-          <main className="relative overflow-x-clip">
+          <main id="main-content" tabIndex={-1} className="relative overflow-x-clip focus:outline-none">
             <HeroBrowserStage
               heroUnlocked={heroUnlocked}
               externalLocked={isBlackboardLocked || downloadModalOpen}

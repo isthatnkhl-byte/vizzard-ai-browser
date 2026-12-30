@@ -34,6 +34,17 @@
       name="googlebot"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
+    <meta
+      name="bingbot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <!-- Bing Webmaster Tools: paste your msvalidate.01 meta tag here if not importing from Google Search Console -->
+    <link
+      rel="sitemap"
+      type="application/xml"
+      title="Sitemap"
+      href="https://vizzardbrowser.vercel.app/sitemap.xml"
+    />
 
     <!-- Cleaned Vz Brand Icons & Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -60,17 +71,34 @@
       property="og:image"
       content="https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png"
     />
+    <meta
+      property="og:image:secure_url"
+      content="https://vizzardbrowser.vercel.app/assets/aistudio/image_f33e85e0.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1918" />
     <meta property="og:image:height" content="1013" />
     <meta
       property="og:image:alt"
-      content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser"
+      content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser (Light Mode)"
+    />
+    <meta
+      property="og:image"
+      content="https://vizzardbrowser.vercel.app/assets/aistudio/Screenshot_2026-12-25_212427_e916fb22.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1918" />
+    <meta property="og:image:height" content="1008" />
+    <meta
+      property="og:image:alt"
+      content="Vizzard Browser — Free open-source Vizzard AI Chromium desktop browser (Dark Mode)"
     />
     <meta property="og:logo" content="https://vizzardbrowser.vercel.app/logo.png" />
+    <meta property="og:updated_time" content="2026-12-30T00:00:00Z" />
 
     <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content="vizzardbrowser.vercel.app" />
     <meta name="twitter:url" content="https://vizzardbrowser.vercel.app/" />
     <meta name="twitter:title" content="Vizzard Browser — Free Open-Source AI Browser" />
     <meta
@@ -227,19 +255,71 @@
                 }
               }
             ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Vizzard Browser Primary Shortcuts",
+            "itemListElement": [
+              {
+                "@type": "SiteNavigationElement",
+                "position": 1,
+                "name": "Integrations",
+                "url": "https://vizzardbrowser.vercel.app/#use-cases"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 2,
+                "name": "Capabilities",
+                "url": "https://vizzardbrowser.vercel.app/#features"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 3,
+                "name": "Trust Gate",
+                "url": "https://vizzardbrowser.vercel.app/#security"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 4,
+                "name": "Studio",
+                "url": "https://vizzardbrowser.vercel.app/#studio"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 5,
+                "name": "FAQ",
+                "url": "https://vizzardbrowser.vercel.app/#faq"
+              }
+            ]
           }
         ]
       }
     </script>
 
     <link rel="preload" href="/companions/koda.glb" as="fetch" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://github.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Editorial archival serif (Newsreader) + Inter UI + Space Grotesk + Caveat chalk + Hero signature fonts -->
+    <!-- Non-render-blocking Google Fonts preload for faster FCP/LCP -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Qwitcher+Grypen:wght@700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@700&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Qwitcher+Grypen:wght@700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Qwitcher+Grypen:wght@700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script>
       (function () {
         try {

@@ -46,6 +46,7 @@ export function AgentAvatarImage({
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
         onError={() => setFailed(true)}
         className={`w-full h-full ${
           transparent ? 'object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.08)]' : 'object-cover'
